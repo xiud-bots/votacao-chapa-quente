@@ -13,7 +13,7 @@ TEXTBEE_PUBLIC_API_URL="https://sms-api.odominoapp.win" \
   ./infra/textbee/setup.sh
 ```
 
-> Caso ainda vá testar apenas localmente antes de publicar o subdomínio, você pode rodar `./infra/textbee/setup.sh` sem variáveis (usará `http://localhost:3000` e `http://localhost:3001`).
+> Caso ainda vá testar apenas localmente antes de publicar o subdomínio, você pode rodar `./infra/textbee/setup.sh` sem variáveis (usará `http://localhost:3002` para o painel Web e `http://localhost:3001` para a API, evitando conflito com a porta `3000` do Next.js).
 
 O script clona `vernu/textbee` em `infra/textbee/upstream/` (ignorado pelo Git) e cria `.env`, `api/.env` e `web/.env` com segredos criptográficos gerados automaticamente (`MONGO_ROOT_PASS`, `JWT_SECRET`, `EMAIL_LINK_SECRET`, `NEXTAUTH_SECRET`) e `TRUSTED_PROXY=cloudflare`.
 
@@ -46,7 +46,7 @@ docker compose up -d --build
 ```
 
 Serviços iniciados:
-- **textbee-web**: `http://localhost:3000` (painel web para criar conta, parear dispositivo e gerar API Key)
+- **textbee-web**: `http://localhost:3002` (painel web para criar conta, parear dispositivo e gerar API Key — mapeado na `3002` via `docker-compose.override.yaml` para não conflitar com a porta `3000`)
 - **textbee-api**: `http://localhost:3001` (endpoint usado pelo Cloudflare Worker: `POST /api/v1/gateway/send-sms`)
 - **textbee-db** (MongoDB) e **textbee-redis** (BullMQ)
 
@@ -59,14 +59,14 @@ Como o backend da votação roda na borda da Cloudflare (Cloudflare Workers), el
 No painel **Cloudflare Zero Trust** (`Networks` → `Tunnels`):
 1. Adicione duas rotas de *Public Hostname* no seu túnel (por exemplo, aproveitando a zona `odominoapp.win`):
    - `sms-api.odominoapp.win` → `http://127.0.0.1:3001`
-   - `sms.odominoapp.win` → `http://127.0.0.1:3000`
+   - `sms.odominoapp.win` → `http://127.0.0.1:3002`
 2. Caso utilize um túnel dedicado para este projeto, execute `./infra/cloudflared/run-tunnel.sh` com o token do túnel.
 
 ---
 
 ## 5. Gerar API Key e conectar ao Worker
 
-1. Acesse `https://sms.odominoapp.win` (ou `http://localhost:3000`), crie seu usuário e pareie o celular Android na aba **Devices**.
+1. Acesse `https://sms.odominoapp.win` (ou `http://localhost:3002`), crie seu usuário e pareie o celular Android na aba **Devices**.
 2. Copie o **Device ID** (opcional se definir um dispositivo padrão) e gere uma **API Key**.
 3. Configure no Cloudflare Worker (`worker/`):
    - Variável `TEXTBEE_API_URL` = `https://sms-api.odominoapp.win`

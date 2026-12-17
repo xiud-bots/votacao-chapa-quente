@@ -5,7 +5,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 UPSTREAM_DIR="${SCRIPT_DIR}/upstream"
 REPO_URL="https://github.com/vernu/textbee.git"
 
-WEB_URL="${TEXTBEE_PUBLIC_WEB_URL:-http://localhost:3000}"
+WEB_PORT="${TEXTBEE_WEB_PORT:-3002}"
+WEB_URL="${TEXTBEE_PUBLIC_WEB_URL:-http://localhost:${WEB_PORT}}"
 API_URL="${TEXTBEE_PUBLIC_API_URL:-http://localhost:3001}"
 
 if ! command -v openssl >/dev/null 2>&1; then
@@ -87,6 +88,16 @@ if [[ ! -f "${UPSTREAM_DIR}/web/.env" ]]; then
   echo "Criado ${UPSTREAM_DIR}/web/.env."
 else
   echo "Mantendo ${UPSTREAM_DIR}/web/.env existente."
+fi
+
+if [[ ! -f "${UPSTREAM_DIR}/docker-compose.override.yaml" ]]; then
+  cat > "${UPSTREAM_DIR}/docker-compose.override.yaml" <<YAML
+services:
+  textbee-web:
+    ports: !override
+      - "\${TEXTBEE_WEB_PORT:-${WEB_PORT}}:3000"
+YAML
+  echo "Criado ${UPSTREAM_DIR}/docker-compose.override.yaml (textbee-web na porta ${WEB_PORT} para evitar conflito com Next.js na 3000)."
 fi
 
 cat <<EOF
