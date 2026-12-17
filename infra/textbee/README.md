@@ -67,6 +67,11 @@ No painel **Cloudflare Zero Trust** (`Networks` → `Tunnels`):
 ## 5. Gerar API Key e conectar ao Worker
 
 1. Acesse `https://sms.odominoapp.win` (ou `http://localhost:3002`), crie seu usuário e pareie o celular Android na aba **Devices**.
+   - **Dica (sem servidor SMTP configurado):** caso o painel bloqueie o envio pedindo verificação de e-mail (`MAIL_HOST` vazio em `api/.env`), você pode confirmar o usuário diretamente no MongoDB local da instância auto-hospedada:
+     ```bash
+     docker exec textbee-db mongosh -u "$MONGO_ROOT_USER" -p "$MONGO_ROOT_PASS" --authenticationDatabase admin textbee \
+       --eval 'db.users.updateOne({ email: "SEU_EMAIL" }, { $set: { emailVerifiedAt: new Date(), "onboarding.currentStepId": "first_message" } })'
+     ```
 2. Copie o **Device ID** (opcional se definir um dispositivo padrão) e gere uma **API Key**.
 3. Configure no Cloudflare Worker (`worker/`):
    - Variável `TEXTBEE_API_URL` = `https://sms-api.odominoapp.win`
