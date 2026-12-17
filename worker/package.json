@@ -1,0 +1,22 @@
+{
+  "name": "votacao-chapa-quente-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "types": "wrangler types",
+    "typecheck": "tsc --noEmit",
+    "db:migrate:local": "wrangler d1 migrations apply votacao-chapa-quente-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply votacao-chapa-quente-db --remote"
+  },
+  "dependencies": {
+    "hono": "^4.11.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.3",
+    "wrangler": "^4.166.0"
+  }
+}

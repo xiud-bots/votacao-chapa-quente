@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "votacao-chapa-quente-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-17",
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "votacao-chapa-quente-db",
+      "database_id": "c0354c5b-97bc-44b6-89bb-184a8e57f64c",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "ENVIRONMENT": "production",
+    "CORS_ORIGIN": "https://votacao-chapa-quente.vercel.app,http://localhost:3000",
+    "TEXTBEE_API_URL": "",
+    "TEXTBEE_DEVICE_ID": "",
+    "DEV_OTP_DEBUG": "false"
+  }
+}

@@ -1,0 +1,9 @@
+# Copie para worker/.dev.vars para desenvolvimento local com `wrangler dev`
+# Nunca faça commit de .dev.vars
+ADMIN_ACCESS_KEY=altere-esta-chave-admin-forte
+SESSION_SECRET=gere-com-openssl-rand-hex-32
+TEXTBEE_API_URL=http://localhost:3001
+TEXTBEE_API_KEY=sua-api-key-do-textbee
+TEXTBEE_DEVICE_ID=
+DEV_OTP_DEBUG=true
+ENVIRONMENT=development
