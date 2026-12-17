@@ -1,0 +1,22 @@
+# Exemplo de serviço systemd de usuário para manter o túnel ativo em background.
+# Uso:
+#   mkdir -p ~/.config/systemd/user ~/.config/cloudflared
+#   # Salve apenas o token em ~/.config/cloudflared/votacao-chapa-quente.token (chmod 600)
+#   cp infra/cloudflared/cloudflared-votacao-chapa-quente.service.example \
+#      ~/.config/systemd/user/cloudflared-votacao-chapa-quente.service
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now cloudflared-votacao-chapa-quente.service
+
+[Unit]
+Description=Cloudflare Tunnel - votacao-chapa-quente
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/cloudflared --no-autoupdate tunnel run --token-file %h/.config/cloudflared/votacao-chapa-quente.token
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

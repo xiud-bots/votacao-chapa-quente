@@ -1,0 +1,23 @@
+# Dependencies & build outputs
+node_modules/
+.next/
+out/
+dist/
+build/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Vercel local link
+.vercel
+
+# Cloudflare Tunnel tokens & local certs
+.cloudflared/
+*.token
+cloudflared-token
+
+# OS & editors
+.DS_Store
+*.log
